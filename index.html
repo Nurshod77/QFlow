@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NavbatOnline.uz — Aqlli Navbat Tizimi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NOTIFICATION POPUP -->
+<div class="notif-popup" id="notifPopup">
+  <div class="notif-icon">🔔</div>
+  <div class="notif-title" id="notifTitle">Navbatingiz yaqinlashdi!</div>
+  <div class="notif-msg" id="notifMsg">A-52 raqam — siz 3-chi navbatdasiz. Oynaga yaqinlashing!</div>
+</div>
+
+<!-- SUCCESS TOAST -->
+<div class="success-toast" id="successToast">✅ Navbat muvaffaqiyatli olindi!</div>
+
+<!-- ═══════════════════════════════════════════
+     LOCATION MODALS
+═══════════════════════════════════════════ -->
+
+<!-- BANK MODAL -->
+<div class="modal-overlay" id="modalBank">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modalBank')">✕</button>
+    <div class="modal-loc-header">
+      <div class="modal-loc-icon">🏦</div>
+      <div>
+        <div class="modal-loc-title">Asosiy bank</div>
+        <div class="modal-loc-sub">Toshkent sh., Mustaqillik ko'chasi, 12</div>
+      </div>
+    </div>
+    <div class="modal-info-row">
+      <div class="modal-info-badge">🕐 09:00–18:00</div>
+      <div class="modal-info-badge">📍 0.8 km</div>
+      <div class="modal-info-badge" style="color:var(--accent); border-color:rgba(0,229,160,0.3)">✅ Ochiq</div>
+    </div>
+    <div class="modal-stat-row">
+      <div class="modal-stat">
+        <div class="modal-stat-val" style="color:var(--orange)">12</div>
+        <div class="modal-stat-lbl">Navbatda</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-val" style="color:#a78bfa">~24 min</div>
+        <div class="modal-stat-lbl">Kutish</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-val" style="color:var(--accent)">4</div>
+        <div class="modal-stat-lbl">Oynalar</div>
+      </div>
+    </div>
+    <div class="modal-services">
+      <div class="modal-services-title">Xizmat turini tanlang</div>
+      <div class="modal-service-item" onclick="selectService(this, 'modalBank')">
+        <div>
+          <div class="modal-service-name">💳 Kredit bo'limi</div>
+          <div class="modal-service-wait">~18 daqiqa kutish · 6 kishi oldinda</div>
+        </div>
+        <span class="modal-service-badge" style="background:rgba(255,107,53,0.15); color:var(--orange)">Band</span>
+      </div>
+      <div class="modal-service-item" onclick="selectService(this, 'modalBank')">
+        <div>
+          <div class="modal-service-name">💰 Depozit ochish</div>
+          <div class="modal-service-wait">~8 daqiqa kutish · 2 kishi oldinda</div>
+        </div>
+        <span class="modal-service-badge" style="background:rgba(0,229,160,0.15); color:var(--accent)">Tez</span>
+      </div>
+      <div class="modal-service-item" onclick="selectService(this, 'modalBank')">
+        <div>
+          <div class="modal-service-name">🔄 Pul o'tkazma</div>
+          <div class="modal-service-wait">~5 daqiqa kutish · 1 kishi oldinda</div>
+        </div>
+        <span class="modal-service-badge" style="background:rgba(0,229,160,0.15); color:var(--accent)">Bepul</span>
+      </div>
+      <div class="modal-service-item" onclick="selectService(this, 'modalBank')">
+        <div>
+          <div class="modal-service-name">📋 Konsultatsiya</div>
+          <div class="modal-service-wait">~12 daqiqa kutish · 4 kishi oldinda</div>
+        </div>
+        <span class="modal-service-badge" style="background:rgba(124,58,237,0.15); color:#a78bfa">O'rta</span>
+      </div>
+    </div>
+    <button class="modal-join-btn" onclick="joinQueue('modalBank', 'Asosiy bank')">📋 Navbat olish</button>
+  </div>
+</div>
+
+<!-- CLINIC MODAL -->
+<div class="modal-overlay" id="modalClinic">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modalClinic')">✕</button>
+    <div class="modal-loc-header">
+      <div class="modal-loc-icon">🏥</div>
+      <div>
+        <div class="modal-loc-title">Poliklinika №14</div>
+        <div class="modal-loc-sub">Toshkent sh., Chilonzor tumani, 3-mavze</div>
+      </div>
+    </div>
+    <div class="modal-info-row">
+      <div class="modal-info-badge">🕐 08:00–17:00</div>
+      <div class="modal-info-badge">📍 1.2 km</div>
+      <div class="modal-info-badge" style="color:var(--accent); border-color:rgba(0,229,160,0.3)">✅ Ochiq</div>
+    </div>
+    <div class="modal-stat-row">
+      <div class="modal-stat">
+        <div class="modal-stat-val" style="color:var(--accent)">5</div>
+        <div class="modal-stat-lbl">Navbatda</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-val" style="color:var(--accent)">~10 min</div>
+        <div class="modal-stat-lbl">Kutish</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-val" style="color:var(--accent)">6</div>
+        <div class="modal-stat-lbl">Shifokorlar</div>
+      </div>
+    </div>
+    <div class="modal-services">
+      <div class="modal-services-title">Bo'limni tanlang</div>
+      <div class="modal-service-item" onclick="selectService(this, 'modalClinic')">
+        <div>
+          <div class="modal-service-name">👨‍⚕️ Terapevt</div>
+          <div class="modal-service-wait">~5 daqiqa · 1 kishi oldinda</div>
+        </div>
+        <span class="modal-service-badge" style="background:rgba(0,229,160,0.15); color:var(--accent)">Tez</span>
+      </div>
+      <div class="modal-service-item" onclick="selectService(this, 'modalClinic')">
+        <div>
+          <div class="modal-service-name">🦷 Stomatolog</div>
+          <div class="modal-service-wait">~15 daqiqa · 3 kishi oldinda</div>
+        </div>
+        <span class="modal-service-badge" style="background:rgba(124,58,237,0.15); color:#a78bfa">O'rta</span>
+      </div>
+      <div class="modal-service-item" onclick="selectService(this, 'modalClinic')">
+        <div>
+          <div class="modal-service-name">👁️ Ko'z shifokori</div>
+          <div class="modal-service-wait">~10 daqiqa · 2 kishi oldinda</div>
+        </div>
+        <span class="modal-service-badge" style="background:rgba(0,229,160,0.15); color:var(--accent)">Bepul</span>
+      </div>
+      <div class="modal-service-item" onclick="selectService(this, 'modalClinic')">
+        <div>
+          <div class="modal-service-name">🩺 Kardiolog</div>
+          <div class="modal-service-wait">~20 daqiqa · 4 kishi oldinda</div>
+        </div>
+        <span class="modal-service-badge" style="background:rgba(255,107,53,0.15); color:var(--orange)">Band</span>
+      </div>
+    </div>
+    <button class="modal-join-btn" onclick="joinQueue('modalClinic', 'Poliklinika №14')">📋 Navbat olish</button>
+  </div>
+</div>
+
+<!-- PASSPORT MODAL -->
+<div class="modal-overlay" id="modalPassport">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modalPassport')">✕</button>
+    <div class="modal-loc-header">
+      <div class="modal-loc-icon">🏛️</div>
+      <div>
+        <div class="modal-loc-title">Passport xizmati</div>
+        <div class="modal-loc-sub">Toshkent sh., Yunusobod tumani, 14-uy</div>
+      </div>
+    </div>
+    <div class="modal-info-row">
+      <div class="modal-info-badge">🕐 09:00–17:00</div>
+      <div class="modal-info-badge">📍 2.4 km</div>
+      <div class="modal-info-badge" style="color:var(--orange); border-color:rgba(255,107,53,0.3)">⚠️ Band</div>
+    </div>
+    <div class="modal-stat-row">
+      <div class="modal-stat">
+        <div class="modal-stat-val" style="color:var(--orange)">28</div>
+        <div class="modal-stat-lbl">Navbatda</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-val" style="color:var(--orange)">~56 min</div>
+        <div class="modal-stat-lbl">Kutish</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-val" style="color:var(--orange)">3</div>
+        <div class="modal-stat-lbl">Oynalar</div>
+      </div>
+    </div>
+    <div class="modal-services">
+      <div class="modal-services-title">Xizmat turini tanlang</div>
+      <div class="modal-service-item" onclick="selectService(this, 'modalPassport')">
+        <div>
+          <div class="modal-service-name">📄 Pasport yangilash</div>
+          <div class="modal-service-wait">~40 daqiqa · 12 kishi oldinda</div>
+        </div>
+        <span class="modal-service-badge" style="background:rgba(255,107,53,0.15); color:var(--orange)">Band</span>
+      </div>
+      <div class="modal-service-item" onclick="selectService(this, 'modalPassport')">
+        <div>
+          <div class="modal-service-name">🌍 Xorijiy pasport</div>
+          <div class="modal-service-wait">~56 daqiqa · 18 kishi oldinda</div>
+        </div>
+        <span class="modal-service-badge" style="background:rgba(255,107,53,0.15); color:var(--orange)">Gavjum</span>
+      </div>
+      <div class="modal-service-item" onclick="selectService(this, 'modalPassport')">
+        <div>
+          <div class="modal-service-name">🏠 Ro'yxat (Propiska)</div>
+          <div class="modal-service-wait">~25 daqiqa · 8 kishi oldinda</div>
+        </div>
+        <span class="modal-service-badge" style="background:rgba(124,58,237,0.15); color:#a78bfa">O'rta</span>
+      </div>
+    </div>
+    <button class="modal-join-btn" onclick="joinQueue('modalPassport', 'Passport xizmati')">📋 Navbat olish</button>
+  </div>
+</div>
+
+<!-- UNIVERSITY MODAL -->
+<div class="modal-overlay" id="modalUni">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('modalUni')">✕</button>
+    <div class="modal-loc-header">
+      <div class="modal-loc-icon">🎓</div>
+      <div>
+        <div class="modal-loc-title">Universitet dekanati</div>
+        <div class="modal-loc-sub">Toshkent sh., Universitet ko'chasi, 4</div>
+      </div>
+    </div>
+    <div class="modal-info-row">
+      <div class="modal-info-badge">🕐 09:00–17:00</div>
+      <div class="modal-info-badge">📍 3.1 km</div>
+      <div class="modal-info-badge" style="color:var(--accent); border-color:rgba(0,229,160,0.3)">✅ Ochiq</div>
+    </div>
+    <div class="modal-stat-row">
+      <div class="modal-stat">
+        <div class="modal-stat-val" style="color:var(--accent)">3</div>
+        <div class="modal-stat-lbl">Navbatda</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-val" style="color:var(--accent)">~6 min</div>
+        <div class="modal-stat-lbl">Kutish</div>
+      </div>
+      <div class="modal-stat">
+        <div class="modal-stat-val" style="color:var(--accent)">2</div>
+        <div class="modal-stat-lbl">Xodimlar</div>
+      </div>
+    </div>
+    <div class="modal-services">
+      <div class="modal-services-title">Bo'limni tanlang</div>
+      <div class="modal-service-item" onclick="selectService(this, 'modalUni')">
+        <div>
+          <div class="modal-service-name">📜 Diplom/Shahodatnoma</div>
+          <div class="modal-service-wait">~6 daqiqa · 2 kishi oldinda</div>
+        </div>
+        <span class="modal-service-badge" style="background:rgba(0,229,160,0.15); color:var(--accent)">Tez</span>
+      </div>
+      <div class="modal-service-item" onclick="selectService(this, 'modalUni')">
+        <div>
+          <div class="modal-service-name">📝 Ariza topshirish</div>
+          <div class="modal-service-wait">~4 daqiqa · 1 kishi oldinda</div>
+        </div>
+        <span class="modal-service-badge" style="background:rgba(0,229,160,0.15); color:var(--accent)">Bepul</span>
+      </div>
+      <div class="modal-service-item" onclick="selectService(this, 'modalUni')">
+        <div>
+          <div class="modal-service-name">💳 To'lov masalalari</div>
+          <div class="modal-service-wait">~8 daqiqa · 3 kishi oldinda</div>
+        </div>
+        <span class="modal-service-badge" style="background:rgba(124,58,237,0.15); color:#a78bfa">O'rta</span>
+      </div>
+    </div>
+    <button class="modal-join-btn" onclick="joinQueue('modalUni', 'Universitet dekanati')">📋 Navbat olish</button>
+  </div>
+</div>
+
+<!-- QR CODE MODAL -->
+<div class="modal-overlay" id="modalQR">
+  <div class="modal-box qr-modal-box">
+    <button class="modal-close" onclick="closeModal('modalQR')">✕</button>
+    <div style="font-size:2rem; margin-bottom:0.5rem">📸</div>
+    <div class="qr-modal-title">QR Check-in</div>
+    <div class="qr-modal-sub">Quyidagi QR kodni kirish joyida skanlang</div>
+
+    <div class="qr-modal-ticket">
+      <div class="qr-modal-ticket-num" id="qrTicketNum">A-52</div>
+      <div class="qr-modal-ticket-label">Kredit bo'limi · Asosiy bank · Oyna 3</div>
+    </div>
+
+    <div class="qr-modal-code scan-anim">
+      <div class="scan-line"></div>
+      <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Top-left finder -->
+        <rect x="10" y="10" width="60" height="60" rx="8" fill="#000"/>
+        <rect x="20" y="20" width="40" height="40" rx="4" fill="#fff"/>
+        <rect x="28" y="28" width="24" height="24" fill="#000"/>
+        <!-- Top-right finder -->
+        <rect x="130" y="10" width="60" height="60" rx="8" fill="#000"/>
+        <rect x="140" y="20" width="40" height="40" rx="4" fill="#fff"/>
+        <rect x="148" y="28" width="24" height="24" fill="#000"/>
+        <!-- Bottom-left finder -->
+        <rect x="10" y="130" width="60" height="60" rx="8" fill="#000"/>
+        <rect x="20" y="140" width="40" height="40" rx="4" fill="#fff"/>
+        <rect x="28" y="148" width="24" height="24" fill="#000"/>
+        <!-- Data modules -->
+        <rect x="80" y="10" width="10" height="10" fill="#000"/>
+        <rect x="100" y="10" width="10" height="10" fill="#000"/>
+        <rect x="110" y="10" width="10" height="10" fill="#000"/>
+        <rect x="80" y="20" width="10" height="10" fill="#000"/>
+        <rect x="100" y="30" width="10" height="10" fill="#000"/>
+        <rect x="80" y="40" width="10" height="10" fill="#000"/>
+        <rect x="110" y="40" width="10" height="10" fill="#000"/>
+        <rect x="90" y="50" width="10" height="10" fill="#000"/>
+        <rect x="80" y="60" width="10" height="10" fill="#000"/>
+        <rect x="100" y="60" width="10" height="10" fill="#000"/>
+        <!-- Middle row -->
+        <rect x="10" y="80" width="10" height="10" fill="#000"/>
+        <rect x="30" y="80" width="10" height="10" fill="#000"/>
+        <rect x="50" y="80" width="10" height="10" fill="#000"/>
+        <rect x="70" y="80" width="10" height="10" fill="#000"/>
+        <rect x="90" y="80" width="10" height="10" fill="#000"/>
+        <rect x="110" y="80" width="10" height="10" fill="#000"/>
+        <rect x="130" y="80" width="10" height="10" fill="#000"/>
+        <rect x="150" y="80" width="10" height="10" fill="#000"/>
+        <rect x="170" y="80" width="10" height="10" fill="#000"/>
+        <!-- Bottom-right data -->
+        <rect x="90" y="100" width="10" height="10" fill="#000"/>
+        <rect x="110" y="100" width="10" height="10" fill="#000"/>
+        <rect x="130" y="100" width="10" height="10" fill="#000"/>
+        <rect x="150" y="100" width="10" height="10" fill="#000"/>
+        <rect x="170" y="100" width="10" height="10" fill="#000"/>
+        <rect x="90" y="110" width="10" height="10" fill="#000"/>
+        <rect x="130" y="110" width="10" height="10" fill="#000"/>
+        <rect x="170" y="110" width="10" height="10" fill="#000"/>
+        <rect x="90" y="120" width="10" height="10" fill="#000"/>
+        <rect x="110" y="120" width="10" height="10" fill="#000"/>
+        <rect x="150" y="120" width="10" height="10" fill="#000"/>
+        <rect x="80" y="130" width="10" height="10" fill="#000"/>
+        <rect x="100" y="130" width="10" height="10" fill="#000"/>
+        <rect x="120" y="130" width="10" height="10" fill="#000"/>
+        <rect x="140" y="130" width="10" height="10" fill="#000"/>
+        <rect x="160" y="130" width="10" height="10" fill="#000"/>
+        <rect x="180" y="130" width="10" height="10" fill="#000"/>
+        <rect x="80" y="140" width="10" height="10" fill="#000"/>
+        <rect x="100" y="150" width="10" height="10" fill="#000"/>
+        <rect x="130" y="150" width="10" height="10" fill="#000"/>
+        <rect x="160" y="150" width="10" height="10" fill="#000"/>
+        <rect x="80" y="160" width="10" height="10" fill="#000"/>
+        <rect x="110" y="160" width="10" height="10" fill="#000"/>
+        <rect x="150" y="160" width="10" height="10" fill="#000"/>
+        <rect x="80" y="170" width="10" height="10" fill="#000"/>
+        <rect x="110" y="170" width="10" height="10" fill="#000"/>
+        <rect x="130" y="170" width="10" height="10" fill="#000"/>
+        <rect x="170" y="170" width="10" height="10" fill="#000"/>
+        <rect x="90" y="180" width="10" height="10" fill="#000"/>
+        <rect x="120" y="180" width="10" height="10" fill="#000"/>
+        <rect x="150" y="180" width="10" height="10" fill="#000"/>
+        <rect x="180" y="180" width="10" height="10" fill="#000"/>
+        <!-- Accent corner dots -->
+        <rect x="28" y="28" width="24" height="24" fill="#00e5a0" opacity="0.3"/>
+        <rect x="148" y="28" width="24" height="24" fill="#00e5a0" opacity="0.3"/>
+        <rect x="28" y="148" width="24" height="24" fill="#00e5a0" opacity="0.3"/>
+      </svg>
+    </div>
+
+    <div style="color:var(--muted); font-size:0.8rem; margin-bottom:1.5rem; line-height:1.6;">
+      📍 Kirish eshigidagi skanerga<br>telefon ekranini yaqinlashtiring
+    </div>
+
+    <button class="modal-join-btn" onclick="simulateScan()">📷 Skanerlash simulatsiyasi</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <!-- <div class="logo-dot"></div> -->
+    <span style="margin-right: 4px; color: white;">X</span><span>navbat</span>.uz
+  </div>
+  <ul class="nav-links">
+    <li><a href="#features">Xususiyatlar</a></li>
+    <li><a href="#demo">Demo</a></li>
+    <li><a href="#ai">AI</a></li>
+    <li><a href="#pricing">Narxlar</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showNotifCustom('🚀 Boshlash', 'Demo uchun pastdagi joylashuvlarni bosib ko\'ring!')">Boshlash →</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="badge"><div class="badge-dot"></div>AI bilan ishlaydi · Real-time</div>
+    <h1>Navbatga soat<br><span class="gradient-text">sarflamang.</span></h1>
+    <p>NavbatOnline.uz — banklar, klinikalar va davlat xizmatlarida aqlli navbat boshqaruvi. Telefon orqali navbat oling, real-time kuzating, vaqtingizni tejang.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.querySelector('#demo').scrollIntoView({behavior:'smooth'})">🎮 Demo ko'rish</button>
+      <button class="btn-secondary" onclick="document.querySelector('#features').scrollIntoView({behavior:'smooth'})">Qanday ishlaydi? ↓</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num" id="s1">0</div><div class="stat-label">Tashkilot ishlatadi</div></div>
+      <div class="stat"><div class="stat-num" id="s2">0</div><div class="stat-label">Kunlik navbat</div></div>
+      <div class="stat"><div class="stat-num" id="s3">0%</div><div class="stat-label">Vaqt tejaladi</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-tag">✦ Xususiyatlar</div>
+  <h2>Hamma narsa <span class="gradient-text">bir joyda</span></h2>
+  <p class="section-sub">Foydalanuvchidan admingacha to'liq yechim.</p>
+  <div class="features-grid">
+    <div class="feature-card"><div class="feature-icon" style="background:rgba(0,229,160,0.1)"><img style="width: 30px;" src="https://img.icons8.com/?size=100&id=13800&format=png&color=000000" alt=""></div><h3>Yaqin joy topish</h3><p>Bank, klinika, passport office, universitetlarni xarita orqali toping va navbat oling.</p></div>
+    <div class="feature-card"><div class="feature-icon" style="background:rgba(124,58,237,0.1)">⚡</div><h3>Tezkor navbat olish</h3><p>2 ta bosish — xizmatni tanla, "Join Queue" ni bos. Raqamingiz tayyor!</p></div>
+    <div class="feature-card"><div class="feature-icon" style="background:rgba(255,107,53,0.1)">📊</div><h3>Real-time kuzatuv</h3><p>Hozir kim xizmat olyapti, nechtanchi ekanligingiz — barchasi jonli yangilanadi.</p></div>
+    <div class="feature-card"><div class="feature-icon" style="background:rgba(0,229,160,0.1)">🔔</div><h3>Smart bildirishnoma</h3><p>Navbatingiz yaqinlashganda push-notification olasiz. Vaqtida keling!</p></div>
+    <div class="feature-card"><div class="feature-icon" style="background:rgba(124,58,237,0.1)">📷</div><h3>QR Check-in</h3><p>Telefonda QR kodni skan qiling va tizimga kirib borishingizni tasdiqlang.</p></div>
+    <div class="feature-card"><div class="feature-icon" style="background:rgba(255,107,53,0.1)">🖥️</div><h3>Admin dashboard</h3><p>Tashkilot xodimlari uchun kuchli boshqaruv paneli — navbat chaqirish, monitoring.</p></div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<div class="demo-section" id="demo">
+  <div class="demo-inner">
+    <div class="demo-header">
+      <div class="section-tag" style="text-align:center">✦ Jonli Demo</div>
+      <h2 style="text-align:center">Ishlashini <span class="gradient-text">ko'ring</span></h2>
+      <p style="text-align:center; color:var(--muted); margin-top:0.5rem">Quyida haqiqiy interfeys. "Keyingi" tugmasini bosib ko'ring!</p>
+    </div>
+
+    <div class="demo-grid">
+      <!-- PHONE -->
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-notch"><div class="phone-notch-bar"></div></div>
+          <div class="phone-screen">
+            <div class="app-header">
+              <div class="app-title">QFlow<span style="color:var(--accent)">AI</span></div>
+              <div class="app-notif" onclick="showNotifCustom('🔔 Yangi xabar', 'Navbatingiz yaqinlashmoqda!')">🔔<div class="notif-badge"></div></div>
+            </div>
+            <div class="queue-card">
+              <div class="queue-num-label">Sizning navbatingiz</div>
+              <div class="queue-num" id="myTicket">A-52</div>
+              <div class="queue-service">Kredit bo'limi · Asosiy bank</div>
+              <div class="queue-stats">
+                <div class="q-stat"><div class="q-stat-val" id="peopleAhead">6</div><div class="q-stat-lbl">Oldingizda</div></div>
+                <div class="q-stat"><div class="q-stat-val" id="waitMin">18</div><div class="q-stat-lbl">Daqiqa</div></div>
+                <div class="q-stat"><div class="q-stat-val">Oyna 3</div><div class="q-stat-lbl">Joy</div></div>
+              </div>
+            </div>
+            <div class="live-track">
+              <div class="live-label"><div class="live-dot"></div>JONLI KUZATUV</div>
+              <div class="queue-progress" id="queueProgress"></div>
+              <div class="now-serving">
+                <div><div class="serving-label">Hozir xizmat:</div><div class="serving-num" id="nowServing">A-46</div></div>
+                <div style="font-size:24px">👤</div>
+              </div>
+            </div>
+            <div class="qr-section">
+              <div class="qr-box">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="2" y="2" width="16" height="16" rx="2" fill="#000"/>
+                  <rect x="5" y="5" width="10" height="10" rx="1" fill="#fff"/>
+                  <rect x="7" y="7" width="6" height="6" fill="#000"/>
+                  <rect x="22" y="2" width="16" height="16" rx="2" fill="#000"/>
+                  <rect x="25" y="5" width="10" height="10" rx="1" fill="#fff"/>
+                  <rect x="27" y="7" width="6" height="6" fill="#000"/>
+                  <rect x="2" y="22" width="16" height="16" rx="2" fill="#000"/>
+                  <rect x="5" y="25" width="10" height="10" rx="1" fill="#fff"/>
+                  <rect x="7" y="27" width="6" height="6" fill="#000"/>
+                  <rect x="22" y="22" width="4" height="4" fill="#000"/>
+                  <rect x="28" y="22" width="4" height="4" fill="#000"/>
+                  <rect x="34" y="22" width="4" height="4" fill="#000"/>
+                  <rect x="22" y="28" width="4" height="4" fill="#000"/>
+                  <rect x="28" y="28" width="4" height="4" fill="#000"/>
+                  <rect x="34" y="34" width="4" height="4" fill="#000"/>
+                </svg>
+              </div>
+              <div class="qr-info"><h4>QR Check-in</h4><p>Kirishda skanerlang va<br>tizim sizni tasdiqlaydi</p></div>
+            </div>
+            <button class="check-in-btn" onclick="openModal('modalQR')">📸 QR Skan</button>
+            <div class="phone-nav">
+              <div class="nav-item active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                <span>Asosiy</span>
+              </div>
+              <div class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <span>Navbat</span>
+              </div>
+              <div class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                <span>Bildirishnoma</span>
+              </div>
+              <div class="nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>Profil</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN -->
+      <div>
+        <div style="margin-bottom:1.5rem">
+          <div class="section-tag">Admin Panel</div>
+          <h3 style="font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:700; margin-bottom:0.5rem">Tashkilot boshqaruvi</h3>
+          <p style="color:var(--muted); font-size:0.9rem">Keyingi navbatni chaqiring — foydalanuvchi telefonida real-time yangilanadi.</p>
+        </div>
+        <div class="admin-panel">
+          <div class="admin-header">
+            <div class="admin-title">Admin Dashboard</div>
+            <div class="admin-status"><div class="live-dot"></div>Jonli</div>
+          </div>
+          <div class="admin-body">
+            <div class="current-serving">
+              <div class="cs-label">Hozir xizmat olinmoqda</div>
+              <div class="cs-num" id="adminCurrent">A-46</div>
+              <div class="cs-name">Kredit bo'limi · Oyna 3</div>
+            </div>
+            <button class="next-btn" onclick="callNext()">▶ Keyingini chaqir</button>
+            <div class="queue-list" id="queueList"></div>
+            <div class="admin-stats">
+              <div class="a-stat"><div class="a-stat-val" style="color:var(--accent)" id="totalQ">12</div><div class="a-stat-lbl">Kutmoqda</div></div>
+              <div class="a-stat"><div class="a-stat-val" style="color:#a78bfa">3</div><div class="a-stat-lbl">Oynalar</div></div>
+              <div class="a-stat"><div class="a-stat-val">~4 min</div><div class="a-stat-lbl">O'rtacha</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="section-tag">✦ Jarayon</div>
+  <h2>3 qadamda <span class="gradient-text">boshlang</span></h2>
+
+  <div class="how-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:4rem; margin-top:3rem; align-items:center">
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><h3>Ro'yxatdan o'ting</h3><p>Telefon raqamingiz bilan 30 soniyada tizimga kiring.</p></div></div>
+      <div class="step-line"></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><h3>Navbat oling</h3><p>Yaqin joydagi xizmatni tanlang va bir tugma bilan navbat oling.</p></div></div>
+      <div class="step-line"></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><h3>Bildirishnoma kuting</h3><p>Vaqtingiz kelganda telefon'ingizga signal keladi. Uy yoki kafeda kuting!</p></div></div>
+      <div class="step-line"></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><h3>QR bilan kiring</h3><p>Oynaga yaqinlashib QR kodni skan qiling va xizmat oling.</p></div></div>
+    </div>
+
+    <div style="background:var(--surface); border-radius:24px; padding:2rem; border:1px solid var(--border)">
+      <div style="font-size:0.8rem; color:var(--muted); margin-bottom:1.5rem; text-transform:uppercase; letter-spacing:0.1em">Xizmat joylarni tanlash <span style="color:var(--accent); text-transform:none; font-size:0.75rem; letter-spacing:0">← Bosib ko'ring!</span></div>
+      <div style="display:flex; flex-direction:column; gap:0.75rem">
+
+        <div onclick="openModal('modalBank')" style="display:flex; align-items:center; gap:1rem; background:rgba(0,229,160,0.08); border:1px solid rgba(0,229,160,0.2); border-radius:14px; padding:1rem; cursor:pointer; transition:all 0.25s" onmouseenter="this.style.transform='translateX(4px)'" onmouseleave="this.style.transform='translateX(0)'">
+          <div style="font-size:1.5rem">🏦</div>
+          <div>
+            <div style="font-weight:600; font-size:0.95rem">Asosiy bank</div>
+            <div style="font-size:0.8rem; color:var(--muted)">12 nafar navbatda · ~24 daqiqa</div>
+          </div>
+          <div style="margin-left:auto; font-size:0.75rem; background:rgba(0,229,160,0.15); color:var(--accent); padding:3px 10px; border-radius:100px">Bepul</div>
+        </div>
+
+        <div onclick="openModal('modalClinic')" style="display:flex; align-items:center; gap:1rem; background:var(--surface2); border-radius:14px; padding:1rem; cursor:pointer; border:1px solid var(--border); transition:all 0.25s" onmouseenter="this.style.transform='translateX(4px)'" onmouseleave="this.style.transform='translateX(0)'">
+          <div style="font-size:1.5rem">🏥</div>
+          <div>
+            <div style="font-weight:600; font-size:0.95rem">Poliklinika №14</div>
+            <div style="font-size:0.8rem; color:var(--muted)">5 nafar navbatda · ~10 daqiqa</div>
+          </div>
+          <div style="margin-left:auto; font-size:0.75rem; background:rgba(124,58,237,0.15); color:#a78bfa; padding:3px 10px; border-radius:100px">Tez</div>
+        </div>
+
+        <div onclick="openModal('modalPassport')" style="display:flex; align-items:center; gap:1rem; background:var(--surface2); border-radius:14px; padding:1rem; cursor:pointer; border:1px solid var(--border); transition:all 0.25s" onmouseenter="this.style.transform='translateX(4px)'" onmouseleave="this.style.transform='translateX(0)'">
+          <div style="font-size:1.5rem">🏛️</div>
+          <div>
+            <div style="font-weight:600; font-size:0.95rem">Passport xizmati</div>
+            <div style="font-size:0.8rem; color:var(--muted)">28 nafar navbatda · ~56 daqiqa</div>
+          </div>
+          <div style="margin-left:auto; font-size:0.75rem; background:rgba(255,107,53,0.15); color:var(--orange); padding:3px 10px; border-radius:100px">Band</div>
+        </div>
+
+        <div onclick="openModal('modalUni')" style="display:flex; align-items:center; gap:1rem; background:var(--surface2); border-radius:14px; padding:1rem; cursor:pointer; border:1px solid var(--border); transition:all 0.25s" onmouseenter="this.style.transform='translateX(4px)'" onmouseleave="this.style.transform='translateX(0)'">
+          <div style="font-size:1.5rem">🎓</div>
+          <div>
+            <div style="font-weight:600; font-size:0.95rem">Universitet dekanati</div>
+            <div style="font-size:0.8rem; color:var(--muted)">3 nafar navbatda · ~6 daqiqa</div>
+          </div>
+          <div style="margin-left:auto; font-size:0.75rem; background:rgba(0,229,160,0.15); color:var(--accent); padding:3px 10px; border-radius:100px">Bepul</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI -->
+<div style="background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border)">
+  <section id="ai">
+    <div class="section-tag">✦ Sun'iy Intellekt</div>
+    <h2>AI bilan <span class="gradient-text">aqlli prognoz</span></h2>
+    <p class="section-sub">Shunchaki navbat emas — kelajakni oldindan bilish.</p>
+    <div class="ai-grid">
+      <div class="ai-card">
+        <div class="ai-badge">🧠 AI Prediction</div>
+        <h3>Kutish vaqtini bashorat qilish</h3>
+        <p>AI haftaning kuni, vaqt va tarixiy ma'lumotlar asosida kutish vaqtini aniq hisoblaydi. Oddiy formula emas — real machine learning.</p>
+        <div class="ai-chart" id="aiChart"></div>
+        <div style="display:flex; justify-content:space-between; margin-top:6px; font-size:10px; color:var(--muted)"><span>Du</span><span>Se</span><span>Ch</span><span>Pa</span><span>Ju</span><span>Sh</span><span>Ya</span></div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-badge">📸 Smart Detection</div>
+        <h3>Kamera orqali odam soni taxmini</h3>
+        <p>Computer Vision yordamida binodagi odam ko'pligini real-time aniqlash. Navbat olishdan oldin qancha band ekanini bilasiz.</p>
+        <div style="margin-top:1.5rem; background:rgba(124,58,237,0.1); border-radius:12px; padding:1rem; border:1px solid rgba(124,58,237,0.2)">
+          <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem">
+            <div style="font-size:1.5rem">📷</div>
+            <div><div style="font-size:13px; font-weight:600">Asosiy kirish · LIVE</div><div style="font-size:11px; color:var(--muted)">Kamera №1 aktiv</div></div>
+          </div>
+          <div style="display:flex; gap:0.75rem">
+            <div style="flex:1; background:rgba(0,0,0,0.3); border-radius:8px; padding:10px; text-align:center"><div style="font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:700; color:var(--accent)">23</div><div style="font-size:10px; color:var(--muted)">Xonada</div></div>
+            <div style="flex:1; background:rgba(0,0,0,0.3); border-radius:8px; padding:10px; text-align:center"><div style="font-family:'Syne',sans-serif; font-size:1.5rem; font-weight:700; color:#a78bfa">87%</div><div style="font-size:10px; color:var(--muted)">To'lganlik</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-badge">🔊 Voice Assistant</div>
+        <h3>Ovozli e'lon tizimi</h3>
+        <p>Navbat raqami chaqirilganda avtomatik ovozli xabar beriladi. "A-46 raqamli mijoz, 3-oynaga marhamat!"</p>
+        <div style="margin-top:1.5rem; background:rgba(0,0,0,0.3); border-radius:12px; padding:1rem; display:flex; align-items:center; gap:1rem">
+          <button onclick="playVoice()" style="width:48px; height:48px; border-radius:50%; background:var(--accent); border:none; cursor:pointer; font-size:18px; flex-shrink:0; transition:all 0.2s" onmouseenter="this.style.boxShadow='0 0 20px rgba(0,229,160,0.5)'" onmouseleave="this.style.boxShadow='none'">▶</button>
+          <div><div style="font-size:13px; font-weight:600" id="voiceText">▶ Bosib tinglang</div><div style="font-size:11px; color:var(--muted)">O'zbek va Rus tilida</div></div>
+        </div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-badge">📊 Analytics</div>
+        <h3>Biznes insights</h3>
+        <p>Qaysi vaqtda ko'p mijoz keladi? Qaysi xizmat eng ko'p talab qilinadi? AI javob beradi.</p>
+        <div style="margin-top:1.5rem; display:flex; flex-direction:column; gap:0.5rem">
+          <div style="display:flex; align-items:center; gap:0.75rem"><div style="font-size:12px; color:var(--muted); width:60px">09:00-11:00</div><div style="flex:1; background:rgba(255,255,255,0.05); border-radius:4px; height:20px; position:relative"><div style="position:absolute; left:0; top:0; bottom:0; width:85%; background:linear-gradient(90deg,var(--accent),rgba(0,229,160,0.3)); border-radius:4px"></div></div><div style="font-size:12px; color:var(--accent)">85%</div></div>
+          <div style="display:flex; align-items:center; gap:0.75rem"><div style="font-size:12px; color:var(--muted); width:60px">11:00-13:00</div><div style="flex:1; background:rgba(255,255,255,0.05); border-radius:4px; height:20px; position:relative"><div style="position:absolute; left:0; top:0; bottom:0; width:60%; background:linear-gradient(90deg,#a78bfa,rgba(124,58,237,0.3)); border-radius:4px"></div></div><div style="font-size:12px; color:#a78bfa">60%</div></div>
+          <div style="display:flex; align-items:center; gap:0.75rem"><div style="font-size:12px; color:var(--muted); width:60px">14:00-16:00</div><div style="flex:1; background:rgba(255,255,255,0.05); border-radius:4px; height:20px; position:relative"><div style="position:absolute; left:0; top:0; bottom:0; width:40%; background:linear-gradient(90deg,var(--orange),rgba(255,107,53,0.3)); border-radius:4px"></div></div><div style="font-size:12px; color:var(--orange)">40%</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-tag">✦ SaaS Narxlar</div>
+  <h2>Biznesingizga <span class="gradient-text">mos tarif</span></h2>
+  <p class="section-sub">Oylik to'lov. Istalgan payt bekor qiling.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-plan">Kichik biznes</div>
+      <div class="price-amount">$10<span>/oy</span></div>
+      <div class="price-desc">Do'kon, saloon, kafe uchun ideal</div>
+      <ul class="price-features">
+        <li><span class="check-icon">✓</span> 1 ta oyna</li>
+        <li><span class="check-icon">✓</span> 500 navbat/oy</li>
+        <li><span class="check-icon">✓</span> Asosiy bildirishnoma</li>
+        <li><span class="check-icon">✓</span> QR check-in</li>
+        <li style="color:rgba(255,255,255,0.2)">✗ AI bashorat</li>
+        <li style="color:rgba(255,255,255,0.2)">✗ Kamera integratsiya</li>
+      </ul>
+      <button class="price-btn outline" onclick="showNotifCustom('💼 Kichik biznes', 'Demo uchun bizga yozing!')">Boshlash</button>
+    </div>
+    <div class="price-card featured">
+      <div class="price-plan">Klinika / Davlat</div>
+      <div class="price-amount">$50<span>/oy</span></div>
+      <div class="price-desc">Poliklinika, passport xizmati</div>
+      <ul class="price-features">
+        <li><span class="check-icon">✓</span> 5 ta oyna</li>
+        <li><span class="check-icon">✓</span> Cheksiz navbat</li>
+        <li><span class="check-icon">✓</span> SMS + Push bildirishnoma</li>
+        <li><span class="check-icon">✓</span> AI kutish prognozi</li>
+        <li><span class="check-icon">✓</span> Analytics dashboard</li>
+        <li style="color:rgba(255,255,255,0.2)">✗ Kamera integratsiya</li>
+      </ul>
+      <button class="price-btn solid" onclick="showNotifCustom('🏥 Klinika tarifi', 'Siz eng mashhur tarifni tanladingiz!')">Boshlash</button>
+    </div>
+    <div class="price-card">
+      <div class="price-plan">Bank / Enterprise</div>
+      <div class="price-amount">$100<span>/oy</span></div>
+      <div class="price-desc">Katta tashkilotlar uchun to'liq paket</div>
+      <ul class="price-features">
+        <li><span class="check-icon">✓</span> Cheksiz oynalar</li>
+        <li><span class="check-icon">✓</span> Cheksiz navbat</li>
+        <li><span class="check-icon">✓</span> Barcha bildirishnomalar</li>
+        <li><span class="check-icon">✓</span> AI + Kamera integratsiya</li>
+        <li><span class="check-icon">✓</span> Ovozli e'lon tizimi</li>
+        <li><span class="check-icon">✓</span> Maxsus branding</li>
+      </ul>
+      <button class="price-btn outline" onclick="showNotifCustom('🏦 Enterprise', 'Mutaxassisimiz siz bilan bog\'lanadi!')">Bog'lanish</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-content">
+    <div class="badge" style="margin-bottom:1.5rem">🚀 Hackathon MVP · Tayyor</div>
+    <h2>Bugun <span class="gradient-text">boshlang</span></h2>
+    <p>Vaqtingiz qimmat. Navbatda emas, ishingizda foydalaning.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showNotifCustom('📲 App yuklanmoqda', 'Tez orada App Store va Play Store\'da!')">📲 App yuklash</button>
+      <button class="btn-secondary" onclick="showNotifCustom('💼 Demo so\'rov', 'Mutaxassisimiz 24 soat ichida bog\'lanadi!')">💼 Demo so'rash →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">NavbatOnline.uz</div>
+  <div class="footer-links">
+    <a href="#">Maxfiylik</a>
+    <a href="#">Shartlar</a>
+    <a href="#">Aloqa</a>
+    <a href="#">GitHub</a>
+  </div>
+  <div class="footer-copy">© 2025 QFlowAI. Barcha huquqlar himoyalangan.</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
